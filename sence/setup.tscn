@@ -1,0 +1,392 @@
+[gd_scene load_steps=14 format=3 uid="uid://djuky1whc2pqr"]
+
+[ext_resource type="Script" path="res://script/setup_ui.gd" id="1_eva0j"]
+[ext_resource type="Texture2D" uid="uid://bo4dxopxu6ndo" path="res://image/ui/slph.png" id="1_pjlfo"]
+[ext_resource type="Script" path="res://script/choose_tool_o_button.gd" id="3_b34by"]
+[ext_resource type="Script" path="res://script/su_option_button.gd" id="4_h20fj"]
+[ext_resource type="Script" path="res://script/poss_check_box.gd" id="4_riodg"]
+[ext_resource type="PackedScene" uid="uid://c5dptr8o0l7kn" path="res://sence/tools_manage.tscn" id="6_n67bo"]
+
+[sub_resource type="Theme" id="Theme_co67a"]
+Button/font_sizes/font_size = 25
+
+[sub_resource type="QuadMesh" id="QuadMesh_h1ik8"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_ix0bf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gkied"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_y0vig"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_8deia"]
+font_size = 81
+
+[sub_resource type="LabelSettings" id="LabelSettings_myin7"]
+font_size = 26
+
+[node name="setup" type="Control"]
+layout_mode = 3
+anchor_left = -1.072
+anchor_top = -0.287
+anchor_right = 2.084
+anchor_bottom = 1.362
+offset_left = 4.0
+offset_top = -2.25
+offset_right = 1.0
+offset_bottom = -4.50003
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_co67a")
+script = ExtResource("1_eva0j")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+self_modulate = Color(0.662452, 0.662452, 0.662452, 0.556863)
+z_index = -5
+position = Vector2(391.75, 205.75)
+scale = Vector2(784.5, 412.5)
+mesh = SubResource("QuadMesh_h1ik8")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="."]
+self_modulate = Color(0.28485, 0.28485, 0.28485, 1)
+z_index = 1
+position = Vector2(283, 206.875)
+scale = Vector2(14.5, 414.25)
+mesh = SubResource("QuadMesh_ix0bf")
+
+[node name="VScrollBar" type="VScrollBar" parent="."]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 22.0
+offset_right = 269.0
+offset_bottom = 396.0
+page = 30.1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VScrollBar"]
+layout_mode = 0
+offset_left = -253.0
+offset_top = 2.0
+offset_right = -78.0
+offset_bottom = 277.0
+scale = Vector2(1.43276, 1.43276)
+
+[node name="Button" type="Button" parent="VScrollBar/VBoxContainer"]
+layout_mode = 2
+text = "小工具"
+alignment = 0
+text_overrun_behavior = 1
+clip_text = true
+text_direction = 1
+
+[node name="Button2" type="Button" parent="VScrollBar/VBoxContainer"]
+layout_mode = 2
+text = "个性化"
+alignment = 0
+text_overrun_behavior = 1
+clip_text = true
+text_direction = 1
+
+[node name="Button4" type="Button" parent="VScrollBar/VBoxContainer"]
+layout_mode = 2
+text = "Ai设置"
+alignment = 0
+text_overrun_behavior = 1
+clip_text = true
+text_direction = 1
+
+[node name="Button3" type="Button" parent="VScrollBar/VBoxContainer"]
+layout_mode = 2
+text = "其他设置"
+alignment = 0
+text_overrun_behavior = 1
+clip_text = true
+text_direction = 1
+
+[node name="Button4" type="Button" parent="VScrollBar"]
+layout_mode = 0
+offset_left = -253.0
+offset_top = 319.0
+offset_right = -2.0
+offset_bottom = 383.0
+text = "关于"
+clip_text = true
+text_direction = 1
+
+[node name="VScrollBar2" type="VScrollBar" parent="."]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 11.0
+offset_right = 775.0
+offset_bottom = 390.0
+page = 20.0
+
+[node name="Control1" type="Control" parent="VScrollBar2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -452.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="VScrollBar2/Control1"]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 250.0
+scale = Vector2(0.673287, 0.673287)
+texture = ExtResource("1_pjlfo")
+
+[node name="Button1" type="Button" parent="VScrollBar2/Control1/TextureRect"]
+layout_mode = 0
+offset_left = 1.48525
+offset_top = 1.48525
+offset_right = 66.4853
+offset_bottom = 63.4853
+flat = true
+script = ExtResource("3_b34by")
+
+[node name="Button2" type="Button" parent="VScrollBar2/Control1/TextureRect"]
+layout_mode = 0
+offset_left = 182.686
+offset_top = 4.45575
+offset_right = 247.686
+offset_bottom = 66.4557
+flat = true
+script = ExtResource("3_b34by")
+
+[node name="Button3" type="Button" parent="VScrollBar2/Control1/TextureRect"]
+layout_mode = 0
+offset_left = 2.97049
+offset_top = 184.171
+offset_right = 67.9705
+offset_bottom = 246.171
+flat = true
+script = ExtResource("3_b34by")
+
+[node name="Button4" type="Button" parent="VScrollBar2/Control1/TextureRect"]
+layout_mode = 0
+offset_left = 182.686
+offset_top = 184.171
+offset_right = 247.686
+offset_bottom = 246.171
+flat = true
+script = ExtResource("3_b34by")
+
+[node name="Button3" type="Button" parent="VScrollBar2/Control1"]
+layout_mode = 0
+offset_top = 253.0
+offset_right = 435.0
+offset_bottom = 300.0
+text = "管理小工具"
+
+[node name="Label" type="Label" parent="VScrollBar2/Control1"]
+layout_mode = 0
+offset_left = 195.0
+offset_top = 16.0
+offset_right = 306.0
+offset_bottom = 53.0
+
+[node name="OptionButton" type="OptionButton" parent="VScrollBar2/Control1"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 56.0
+offset_right = 335.0
+offset_bottom = 100.0
+text_overrun_behavior = 1
+autowrap_mode = 1
+script = ExtResource("4_h20fj")
+
+[node name="Control2" type="Control" parent="VScrollBar2"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -452.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VScrollBar2/Control2"]
+layout_mode = 0
+offset_top = -4.0
+offset_right = 87.0
+offset_bottom = 38.0
+text = "图标(请自行在配置文件中更改)"
+label_settings = SubResource("LabelSettings_gkied")
+
+[node name="Sprite2D" type="Sprite2D" parent="VScrollBar2/Control2/Label"]
+position = Vector2(83, 112)
+
+[node name="Label2" type="Label" parent="VScrollBar2/Control2"]
+layout_mode = 0
+offset_top = 183.0
+offset_right = 60.0
+offset_bottom = 225.0
+text = "大小："
+label_settings = SubResource("LabelSettings_y0vig")
+
+[node name="OptionButton" type="OptionButton" parent="VScrollBar2/Control2/Label2"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 4.0
+offset_right = 152.0
+offset_bottom = 42.0
+selected = 1
+item_count = 3
+popup/item_0/text = "小"
+popup/item_1/text = "中"
+popup/item_1/id = 1
+popup/item_2/text = "大"
+popup/item_2/id = 2
+
+[node name="Control3" type="Control" parent="VScrollBar2"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -452.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CheckBox" type="CheckBox" parent="VScrollBar2/Control3"]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 24.0
+text = "开机自启动"
+script = ExtResource("4_riodg")
+
+[node name="Button" type="Button" parent="VScrollBar2/Control3"]
+layout_mode = 0
+offset_top = 43.0
+offset_right = 158.0
+offset_bottom = 86.0
+text = "恢复所有设置"
+
+[node name="Control5" type="Control" parent="VScrollBar2"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -452.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VScrollBar2/Control5"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "ApiKey"
+
+[node name="LineEdit" type="LineEdit" parent="VScrollBar2/Control5/Label"]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 420.0
+offset_bottom = 65.0
+placeholder_text = "ApiKey"
+clear_button_enabled = true
+select_all_on_focus = true
+
+[node name="Label2" type="Label" parent="VScrollBar2/Control5"]
+layout_mode = 0
+offset_top = 75.0
+offset_right = 54.0
+offset_bottom = 98.0
+text = "ApiURL"
+
+[node name="LineEdit" type="LineEdit" parent="VScrollBar2/Control5/Label2"]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 420.0
+offset_bottom = 65.0
+placeholder_text = "ApiURL"
+clear_button_enabled = true
+select_all_on_focus = true
+
+[node name="Button" type="Button" parent="VScrollBar2/Control5"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 155.0
+offset_right = 128.0
+offset_bottom = 187.0
+text = "恢复默认"
+
+[node name="Control4" type="Control" parent="VScrollBar2"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -452.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VScrollBar2/Control4"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 111.0
+text = "Kooly"
+label_settings = SubResource("LabelSettings_8deia")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VScrollBar2/Control4/Label"]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 94.0
+offset_right = 331.0
+offset_bottom = 130.0
+text = "2.0.1"
+label_settings = SubResource("LabelSettings_myin7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="VScrollBar2/Control4"]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 132.0
+offset_right = 281.0
+offset_bottom = 175.0
+text = "跳转官网"
+
+[node name="Tool_manage_window" type="Window" parent="."]
+title = "小工具管理"
+initial_position = 4
+size = Vector2i(435, 315)
+visible = false
+transient = true
+transient_to_focused = true
+exclusive = true
+unresizable = true
+min_size = Vector2i(435, 315)
+max_size = Vector2i(653, 473)
+
+[node name="Tools_manage" parent="Tool_manage_window" instance=ExtResource("6_n67bo")]
+
+[connection signal="pressed" from="VScrollBar/VBoxContainer/Button" to="." method="_on_button1_pressed"]
+[connection signal="pressed" from="VScrollBar/VBoxContainer/Button2" to="." method="_on_button2_pressed"]
+[connection signal="pressed" from="VScrollBar/VBoxContainer/Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="VScrollBar/VBoxContainer/Button3" to="." method="_on_button3_pressed"]
+[connection signal="pressed" from="VScrollBar/Button4" to="." method="_on_button4_pressed"]
+[connection signal="pressed" from="VScrollBar2/Control1/TextureRect/Button1" to="VScrollBar2/Control1/TextureRect/Button1" method="on_button_pressed"]
+[connection signal="pressed" from="VScrollBar2/Control1/TextureRect/Button2" to="VScrollBar2/Control1/TextureRect/Button2" method="on_button_pressed"]
+[connection signal="pressed" from="VScrollBar2/Control1/TextureRect/Button3" to="VScrollBar2/Control1/TextureRect/Button3" method="on_button_pressed"]
+[connection signal="pressed" from="VScrollBar2/Control1/TextureRect/Button4" to="VScrollBar2/Control1/TextureRect/Button4" method="on_button_pressed"]
+[connection signal="pressed" from="VScrollBar2/Control1/Button3" to="." method="_on_manage_tools_button_pressed"]
+[connection signal="item_selected" from="VScrollBar2/Control1/OptionButton" to="VScrollBar2/Control1/OptionButton" method="_on_item_selected"]
+[connection signal="visibility_changed" from="VScrollBar2/Control2" to="." method="_on_control_2_visibility_changed"]
+[connection signal="item_selected" from="VScrollBar2/Control2/Label2/OptionButton" to="." method="_on_change_size_button_item_selected"]
+[connection signal="toggled" from="VScrollBar2/Control3/CheckBox" to="." method="_on_poss_check_box_toggled"]
+[connection signal="tree_entered" from="VScrollBar2/Control3/CheckBox" to="VScrollBar2/Control3/CheckBox" method="_on_tree_entered"]
+[connection signal="pressed" from="VScrollBar2/Control3/Button" to="." method="_on_resume_button_pressed"]
+[connection signal="text_submitted" from="VScrollBar2/Control5/Label/LineEdit" to="." method="change_api_key"]
+[connection signal="text_submitted" from="VScrollBar2/Control5/Label2/LineEdit" to="." method="change_api_url"]
+[connection signal="pressed" from="VScrollBar2/Control5/Button" to="." method="on_aisetup_RTD"]
+[connection signal="pressed" from="VScrollBar2/Control4/Button" to="." method="_on_guanwang_button_pressed"]
+[connection signal="close_requested" from="Tool_manage_window" to="." method="_on_tool_manage_window_close_requested"]

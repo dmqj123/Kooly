@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3 uid="uid://c5dptr8o0l7kn"]
+
+[ext_resource type="Script" path="res://script/tools_manage.gd" id="1_dl3jc"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_bc0j5"]
+size = Vector2(435, 315)
+
+[node name="Tools_manage" type="Control"]
+layout_mode = 3
+anchor_right = 1.741
+anchor_bottom = 1.258
+offset_right = 0.75
+offset_bottom = 1.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dl3jc")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+self_modulate = Color(0.489622, 0.489622, 0.489622, 1)
+position = Vector2(218, 158)
+mesh = SubResource("QuadMesh_bc0j5")
+
+[node name="ItemList" type="ItemList" parent="MeshInstance2D"]
+offset_left = -202.0
+offset_top = -126.0
+offset_right = 39.0
+offset_bottom = 126.0
+
+[node name="Label" type="Label" parent="MeshInstance2D"]
+offset_left = -203.0
+offset_top = -152.0
+offset_right = -123.0
+offset_bottom = -129.0
+text = "现有小工具："
+
+[node name="Button" type="Button" parent="MeshInstance2D/Label"]
+layout_mode = 0
+offset_left = 98.0
+offset_right = 153.0
+offset_bottom = 31.0
+scale = Vector2(0.798742, 0.798742)
+text = "❁刷新"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MeshInstance2D"]
+offset_left = 57.0
+offset_top = -125.0
+offset_right = 195.0
+offset_bottom = 126.0
+alignment = 1
+
+[node name="Add_Tool_Button" type="Button" parent="MeshInstance2D/VBoxContainer"]
+layout_mode = 2
+text = "添加小工具"
+
+[node name="Del_Tool_Button" type="Button" parent="MeshInstance2D/VBoxContainer"]
+layout_mode = 2
+text = "删除小工具"
+
+[node name="Download_Tool_Button" type="Button" parent="MeshInstance2D/VBoxContainer"]
+layout_mode = 2
+text = "下载小工具"
+
+[connection signal="pressed" from="MeshInstance2D/Label/Button" to="." method="_on_shuaxin_button_pressed"]
+[connection signal="pressed" from="MeshInstance2D/VBoxContainer/Add_Tool_Button" to="." method="_on_add_tool_button_pressed"]
+[connection signal="pressed" from="MeshInstance2D/VBoxContainer/Del_Tool_Button" to="." method="_on_del_tool_button_pressed"]
+[connection signal="pressed" from="MeshInstance2D/VBoxContainer/Download_Tool_Button" to="." method="_on_download_tool_button_pressed"]

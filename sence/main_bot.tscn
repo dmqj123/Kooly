@@ -1,0 +1,254 @@
+[gd_scene load_steps=18 format=3 uid="uid://cnkaavt165t7b"]
+
+[ext_resource type="Script" path="res://script/main_bot.gd" id="1_xg0g6"]
+[ext_resource type="Script" path="res://script/area_2d_mouse.gd" id="3_wnf0b"]
+[ext_resource type="PackedScene" uid="uid://dflyiw5mbrsyq" path="res://sence/control.tscn" id="4_hcfd3"]
+[ext_resource type="PackedScene" uid="uid://d3aw1kplpvs2c" path="res://sence/right_menu.tscn" id="6_cyks0"]
+[ext_resource type="Script" path="res://script/right_window.gd" id="6_h5mxw"]
+[ext_resource type="PackedScene" uid="uid://djuky1whc2pqr" path="res://sence/setup.tscn" id="8_ihhk8"]
+[ext_resource type="Script" path="res://script/setup_window.gd" id="8_m7yhh"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ohj8g"]
+radius = 2.0
+height = 3.709
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w6ik1"]
+radius = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvwkj"]
+size = Vector2(98.6062, 97.8236)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_s8k0e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3dalg"]
+font_size = 30
+
+[sub_resource type="Animation" id="Animation_rnir4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BotTex/MeshInstance2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BotTex/MeshInstance2D2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_fnv2s"]
+resource_name = "blink"
+length = 1.4
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BotTex/MeshInstance2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BotTex/MeshInstance2D2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_8q8eu"]
+resource_name = "close_eye"
+length = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BotTex/MeshInstance2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BotTex/MeshInstance2D2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ya17o"]
+_data = {
+"RESET": SubResource("Animation_rnir4"),
+"blink": SubResource("Animation_fnv2s"),
+"close_eye": SubResource("Animation_8q8eu")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pccmd"]
+radius = 31.3036
+height = 74.346
+
+[node name="Robot" type="CharacterBody2D"]
+position = Vector2(125, 125)
+scale = Vector2(2.55562, 2.55562)
+script = ExtResource("1_xg0g6")
+
+[node name="BotTex" type="Sprite2D" parent="."]
+z_index = 10
+position = Vector2(0, 3.13036)
+scale = Vector2(0.0834462, 0.0834462)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="BotTex"]
+self_modulate = Color(0.929412, 0.721569, 0.454902, 1)
+z_index = 20
+position = Vector2(173.5, -75.0269)
+scale = Vector2(11.9838, 10.6811)
+mesh = SubResource("SphereMesh_ohj8g")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="BotTex"]
+self_modulate = Color(0.929412, 0.721569, 0.454902, 1)
+z_index = 20
+position = Vector2(-168.811, -75.0269)
+scale = Vector2(11.9838, 10.6811)
+mesh = SubResource("SphereMesh_ohj8g")
+
+[node name="Area2D_mouse" type="Area2D" parent="."]
+visible = false
+priority = 6
+script = ExtResource("3_wnf0b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D_mouse"]
+shape = SubResource("CircleShape2D_w6ik1")
+
+[node name="Area2D_all" type="Area2D" parent="."]
+position = Vector2(-127, -121)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D_all"]
+position = Vector2(127, 121)
+shape = SubResource("RectangleShape2D_lvwkj")
+
+[node name="Area2D_head" type="Area2D" parent="."]
+z_index = 1
+position = Vector2(0, 1.17388)
+priority = 5
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Area2D_head"]
+visible = false
+self_modulate = Color(1, 1, 1, 0.341176)
+z_index = 20
+position = Vector2(0, -26.3475)
+scale = Vector2(49.5, 3.65246)
+mesh = SubResource("CapsuleMesh_s8k0e")
+
+[node name="Label" type="Label" parent="Area2D_head/MeshInstance2D"]
+offset_left = -0.545455
+offset_top = -1.2
+offset_right = 179.455
+offset_bottom = 40.8
+scale = Vector2(0.00289667, 0.0448449)
+text = "                                按住此处拖动"
+label_settings = SubResource("LabelSettings_3dalg")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D_head"]
+position = Vector2(3.8147e-06, 36.2125)
+scale = Vector2(1, 2.01721)
+polygon = PackedVector2Array(-25, -27, -22, -20, 20, -20, 24, -28, 16, -32, -19, -32)
+
+[node name="right_window" type="Window" parent="."]
+transparent_bg = true
+title = "hello"
+position = Vector2i(120, -210)
+size = Vector2i(185, 405)
+visible = false
+exclusive = true
+unresizable = true
+borderless = true
+always_on_top = true
+transparent = true
+popup_window = true
+script = ExtResource("6_h5mxw")
+
+[node name="right_menu" parent="right_window" instance=ExtResource("6_cyks0")]
+offset_left = 32.905
+offset_top = 434.055
+offset_right = -270.125
+offset_bottom = -247.965
+scale = Vector2(0.73, 0.73)
+
+[node name="Windows" type="Node" parent="."]
+
+[node name="setup_window" type="Window" parent="Windows"]
+auto_translate_mode = 1
+title = "设置"
+initial_position = 1
+size = Vector2i(796, 420)
+visible = false
+exclusive = true
+unresizable = true
+script = ExtResource("8_m7yhh")
+
+[node name="setup" parent="Windows/setup_window" instance=ExtResource("8_ihhk8")]
+anchor_left = -0.492
+anchor_top = -0.082
+offset_left = 395.28
+offset_top = 39.365
+offset_right = 392.28
+offset_bottom = 37.115
+
+[node name="display_subassembly" type="Node2D" parent="."]
+
+[node name="Control" parent="." instance=ExtResource("4_hcfd3")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -8.99979
+offset_top = 25.0429
+offset_right = -8.99979
+offset_bottom = 25.0429
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ya17o")
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_pccmd")
+
+[connection signal="area_entered" from="Area2D_mouse" to="." method="on_mouse_touth"]
+[connection signal="area_exited" from="Area2D_mouse" to="." method="exit_mouse"]
+[connection signal="area_exited" from="Area2D_head" to="." method="exit_mouse"]
+[connection signal="close_requested" from="right_window" to="right_window" method="_close"]
+[connection signal="close_requested" from="Windows/setup_window" to="Windows/setup_window" method="_on_close_requested"]
